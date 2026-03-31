@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>고충처리 신청</title>
+
+<style>
+body {
+    font-family: sans-serif;
+    padding: 20px;
+    background: #f5f5f5;
+}
+.container {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+input, textarea {
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    font-size: 16px;
+}
+button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>고충처리 신청서</h2>
+
+    <label>이름</label>
+    <input type="text" id="name">
+
+    <label>부서</label>
+    <input type="text" id="dept">
+
+    <label>내용</label>
+    <textarea id="content" rows="5"></textarea>
+
+    <button onclick="sendSMS()">보내기</button>
+</div>
+
+<script>
+function sendSMS() {
+    var name = document.getElementById("name").value;
+    var dept = document.getElementById("dept").value;
+    var content = document.getElementById("content").value;
+
+    var message = 
+        "고충처리 신청\n" +
+        "이름: " + name + "\n" +
+        "부서: " + dept + "\n" +
+        "내용: " + content;
+
+    var phone = "01032920799"; // 👉 여기 번호 바꿔드릴게요
+
+    location.href = "sms:" + phone + "?body=" + encodeURIComponent(message);
+}
+</script>
+
+</body>
+</html>
